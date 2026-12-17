@@ -39,8 +39,8 @@ Output: `out/articles/<slug>.md` (one file per article) and `out/last_run.json` 
   Exit code is 0 on success and 1 if any upload failed.
 
 ## Daily job
-Platform: **<PLATFORM>** — schedule: daily at 02:00 UTC.
-Job logs / last run: **<LINK>**
+Platform: **<GithubAction>** — schedule: daily at 02:00 UTC.
+Job logs / last run: https://github.com/nguyenhuuloc0912/rivet-sync/actions/runs/50069179091
 Verified behaviour: first run uploaded all articles; the second run reported `skipped=399` (nothing re-uploaded).
 Fallback included: `.github/workflows/daily.yml` builds the Docker image and runs it on a cron.
 
