@@ -1,0 +1,12 @@
+# Free scheduled runner; logs are public for public repos (Actions tab).
+name: daily-sync
+on:
+  schedule: [{cron: "0 2 * * *"}]   # 02:00 UTC every day
+  workflow_dispatch: {}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t kb-sync .
+      - run: docker run --rm -e PROVIDER=gemini -e GEMINI_API_KEY="${{ secrets.GEMINI_API_KEY }}" kb-sync
